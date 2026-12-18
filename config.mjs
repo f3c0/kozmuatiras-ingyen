@@ -29,7 +29,7 @@ export const config = {
    * Optional Google Search Console HTML verification tag content.
    * Paste only the `content` attribute value, e.g. "abc123XYZ...", or leave empty.
    */
-  googleSiteVerification: "",
+  googleSiteVerification: "QR7jYOwXQEOu2CDlllDQmu3TK1hB1Du8Kdd5YnNc0Jw",
 
   /**
    * Last updated date shown in the footer and structured data (ISO format YYYY-MM-DD).
