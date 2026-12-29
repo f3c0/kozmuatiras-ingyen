@@ -6,7 +6,9 @@ import { content } from "./content.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, "dist");
+const ASSETS_DIR = path.join(__dirname, "assets");
 const SITE_URL = config.siteUrl.replace(/\/+$/, "");
+const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 const LANG_CODES = Object.keys(content);
 
 function escapeHtml(str) {
@@ -49,13 +51,49 @@ const ICONS = {
 
 function buildJsonLd(t) {
   const canonical = pageCanonical(t.code);
+  const rootBrand = content[config.defaultLang].brandName;
+  const hostname = new URL(SITE_URL).hostname;
+
+  const breadcrumbs =
+    t.code === config.defaultLang
+      ? [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: rootBrand,
+            item: `${SITE_URL}/`,
+          },
+        ]
+      : [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: rootBrand,
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: t.nativeName,
+            item: canonical,
+          },
+        ];
+
   const graph = [
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: t.brandName,
+      name: rootBrand,
+      alternateName: [hostname, t.brandName].filter((v, i, a) => a.indexOf(v) === i),
       inLanguage: LANG_CODES,
+    },
+    {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/#og-image`,
+      url: OG_IMAGE_URL,
+      width: 1200,
+      height: 630,
     },
     {
       "@type": "WebPage",
@@ -64,7 +102,9 @@ function buildJsonLd(t) {
       name: t.seo.title,
       description: t.seo.description,
       inLanguage: t.code,
+      datePublished: config.datePublished,
       dateModified: config.lastUpdated,
+      primaryImageOfPage: { "@id": `${SITE_URL}/#og-image` },
       isPartOf: { "@id": `${SITE_URL}/#website` },
     },
     {
@@ -80,6 +120,7 @@ function buildJsonLd(t) {
       step: t.steps.items.map((item, idx) => ({
         "@type": "HowToStep",
         position: idx + 1,
+        url: `${canonical}#steps`,
         name: item.title,
         text: item.body,
       })),
@@ -98,14 +139,7 @@ function buildJsonLd(t) {
     },
     {
       "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: t.brandName,
-          item: canonical,
-        },
-      ],
+      itemListElement: breadcrumbs,
     },
   ];
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll(
@@ -139,6 +173,12 @@ function renderPage(t) {
     const item = content[code];
     const isCurrent = code === t.code;
     return `<a class="lang-link" href="${escapeHtml(hrefBetween(t.code, code))}" hreflang="${escapeHtml(code)}" lang="${escapeHtml(code)}" title="${escapeHtml(item.nativeName)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(item.label)}</a>`;
+  }).join("\n        ");
+
+  const footerLangs = LANG_CODES.map((code) => {
+    const item = content[code];
+    const isCurrent = code === t.code;
+    return `<a href="${escapeHtml(hrefBetween(t.code, code))}" hreflang="${escapeHtml(code)}" lang="${escapeHtml(code)}"${isCurrent ? ' aria-current="page"' : ""}>${escapeHtml(item.nativeName)}</a>`;
   }).join("\n        ");
 
   const officialPoints = t.situation.officialPoints
@@ -208,12 +248,16 @@ function renderPage(t) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(t.seo.title)}</title>
   <meta name="description" content="${escapeHtml(t.seo.description)}">
-  <meta name="keywords" content="${escapeHtml(t.seo.keywords)}">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#0f6b4f">${verificationTag}
   <link rel="canonical" href="${escapeHtml(canonical)}">
 ${hreflangTags}
+  <link rel="icon" href="${escapeHtml(assetHref(t.code, "favicon.ico"))}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="${escapeHtml(assetHref(t.code, "favicon-48x48.png"))}">
+  <link rel="icon" type="image/png" sizes="192x192" href="${escapeHtml(assetHref(t.code, "favicon-192x192.png"))}">
   <link rel="icon" type="image/svg+xml" href="${escapeHtml(assetHref(t.code, "favicon.svg"))}">
+  <link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(assetHref(t.code, "apple-touch-icon.png"))}">
+  <link rel="manifest" href="${escapeHtml(assetHref(t.code, "site.webmanifest"))}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <meta property="og:title" content="${escapeHtml(t.seo.title)}">
@@ -221,9 +265,15 @@ ${hreflangTags}
   <meta property="og:site_name" content="${escapeHtml(t.brandName)}">
   <meta property="og:locale" content="${escapeHtml(t.locale)}">
 ${ogAlternateLocales}
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${escapeHtml(OG_IMAGE_URL)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(t.seo.title)}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(t.seo.title)}">
   <meta name="twitter:description" content="${escapeHtml(t.seo.description)}">
+  <meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}">
   <link rel="stylesheet" href="${escapeHtml(assetHref(t.code, "styles.css"))}">
   <script type="application/ld+json">${buildJsonLd(t)}</script>
 </head>
@@ -263,6 +313,12 @@ ${ogAlternateLocales}
             <code>https://e-bejelento.gov.hu</code>
             ${escapeHtml(t.hero.urlHintSuffix)}
           </p>
+          <nav class="jump-nav" aria-label="Sections">
+            <a href="#official-links">${escapeHtml(t.officialLinks.heading)}</a>
+            <a href="#steps">${escapeHtml(t.steps.heading)}</a>
+            <a href="#checklist">${escapeHtml(t.tips.heading)}</a>
+            <a href="#faq">${escapeHtml(t.faq.heading)}</a>
+          </nav>
         </div>
       </div>
     </section>
@@ -376,15 +432,76 @@ ${ogAlternateLocales}
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>${escapeHtml(t.footer.disclaimer)}</p>
+      <nav class="footer-langs" aria-label="${escapeHtml(t.langSwitcherLabel)}">
+        ${footerLangs}
+      </nav>
       <div class="footer-meta">
         <span>${escapeHtml(t.footer.sourceLabel)} <a href="${escapeHtml(config.links.telexArticle)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.footer.sourceText)}</a></span>
-        <span>${escapeHtml(t.footer.updatedLabel)} ${escapeHtml(t.footer.updatedDate)}</span>
+        <span>${escapeHtml(t.footer.updatedLabel)} <time datetime="${escapeHtml(config.lastUpdated)}">${escapeHtml(t.footer.updatedDate)}</time></span>
       </div>
     </div>
   </footer>
 </body>
 </html>
 `;
+}
+
+function build404() {
+  const langLinks = LANG_CODES.map((code) => {
+    const item = content[code];
+    const href = code === config.defaultLang ? "/" : `/${code}/`;
+    return `<a class="btn btn-outline" href="${escapeHtml(href)}" hreflang="${escapeHtml(code)}" lang="${escapeHtml(code)}">${escapeHtml(item.nativeName)}</a>`;
+  }).join("\n        ");
+
+  return `<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 – Közműátírás Ingyen</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <span class="badge badge-neutral">404</span>
+        <h1>Az oldal nem található / Page not found</h1>
+        <p class="lead">Válassz nyelvet az alábbiak közül a hivatalos, ingyenes közműátírási útmutatóhoz (e-bejelento.gov.hu):</p>
+        <div class="hero-actions" style="margin-bottom:1.25rem">
+          <a class="btn btn-primary" href="/">Főoldal (Magyar)</a>
+          <a class="btn btn-secondary" href="/en/">English</a>
+        </div>
+        <div class="hero-actions">
+        ${langLinks}
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+`;
+}
+
+function buildManifest() {
+  return JSON.stringify(
+    {
+      name: content[config.defaultLang].brandName,
+      short_name: "Közműátírás",
+      start_url: "/",
+      display: "standalone",
+      background_color: "#f6f8f6",
+      theme_color: "#0f6b4f",
+      icons: [
+        { src: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+        { src: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+      ],
+    },
+    null,
+    2
+  );
 }
 
 function buildSitemap() {
@@ -397,7 +514,7 @@ function buildSitemap() {
       ),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(pageCanonical(config.defaultLang))}"/>`,
     ].join("\n");
-    return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${escapeHtml(config.lastUpdated)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${code === config.defaultLang ? "1.0" : "0.9"}</priority>\n${alternates}\n  </url>`;
+    return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${escapeHtml(config.lastUpdated)}</lastmod>\n${alternates}\n  </url>`;
   }).join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -416,19 +533,16 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 }
 
-const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0f6b4f"/>
-  <path d="M32 12 16 18v12c0 11.2 6.8 20.4 16 24 9.2-3.6 16-12.8 16-24V18L32 12z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
-  <path d="m25 32 5 5 10-10" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-`;
-
 function main() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
   fs.copyFileSync(path.join(__dirname, "styles.css"), path.join(DIST_DIR, "styles.css"));
-  fs.writeFileSync(path.join(DIST_DIR, "favicon.svg"), FAVICON_SVG, "utf8");
+  for (const file of fs.readdirSync(ASSETS_DIR)) {
+    fs.copyFileSync(path.join(ASSETS_DIR, file), path.join(DIST_DIR, file));
+  }
+  fs.writeFileSync(path.join(DIST_DIR, "site.webmanifest"), buildManifest() + "\n", "utf8");
+  fs.writeFileSync(path.join(DIST_DIR, "404.html"), build404(), "utf8");
   fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), buildSitemap(), "utf8");
   fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), buildRobots(), "utf8");
   fs.writeFileSync(path.join(DIST_DIR, "CNAME"), `${new URL(SITE_URL).hostname}\n`, "utf8");

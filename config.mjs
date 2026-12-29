@@ -32,9 +32,10 @@ export const config = {
   googleSiteVerification: "QR7jYOwXQEOu2CDlllDQmu3TK1hB1Du8Kdd5YnNc0Jw",
 
   /**
-   * Last updated date shown in the footer and structured data (ISO format YYYY-MM-DD).
+   * Publication and last updated dates (ISO format YYYY-MM-DD).
    */
-  lastUpdated: "2026-12-18",
+  datePublished: "2026-12-18",
+  lastUpdated: "2026-12-29",
 
   /**
    * Official free links and factual source reference.

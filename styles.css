@@ -301,6 +301,28 @@ h1 {
   color: var(--ink);
 }
 
+/* In-page jump nav */
+.jump-nav {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+  font-size: 0.86rem;
+}
+
+.jump-nav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.jump-nav a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 /* Sections */
 .section {
   padding: 2.25rem 0;
@@ -692,6 +714,24 @@ h2 {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.82rem;
   color: #aebcb3;
+}
+
+.footer-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.footer-langs a {
+  color: #aebcb3;
+  text-decoration: none;
+}
+
+.footer-langs a:hover,
+.footer-langs a[aria-current="page"] {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .site-footer a {

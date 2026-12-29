@@ -15,11 +15,9 @@ export const content = {
     langSwitcherLabel: "Nyelv választása",
 
     seo: {
-      title: "Közműátírás ingyen – Ne fizess közvetítőnek | Hivatalos e-bejelentő",
+      title: "Közműátírás ingyen (0 Ft) – Hivatalos e-bejelento.gov.hu",
       description:
-        "A villany, gáz, víz és távhő átírása Magyarországon teljesen ingyenes a hivatalos e-bejelento.gov.hu oldalon vagy a kormányablakban. Kerüld el a fizetős közvetítő oldalakat.",
-      keywords:
-        "közműátírás ingyen, közművek átírása, e-bejelentő, villany átírás, gáz átírás, víz átírás, felhasználóváltás, ingyenes közműátírás",
+        "Villany, gáz, víz és távhő átírása 0 Ft a hivatalos e-bejelento.gov.hu oldalon vagy a kormányablakban. Kerüld el a fizetős közvetítőket.",
     },
 
     hero: {
@@ -152,6 +150,10 @@ export const content = {
           a: "Őrizd meg a számlát és a visszaigazolásokat, vedd fel a kapcsolatot a céggel (ellenőrizd az elállási vagy visszatérítési feltételeket), és ha úgy érzed, megtévesztettek a hivatalos látszattal, bejelentést tehetsz a Nemzeti Kereskedelmi és Fogyasztóvédelmi Hatóságnál (nkfh.gov.hu).",
         },
         {
+          q: "Közvetlenül a szolgáltatónál (pl. MVM) is ingyenes az átírás?",
+          a: "Igen. Ha az e-bejelento.gov.hu nem listázza az adott szolgáltatót, vagy inkább közvetlenül intéznéd (pl. MVM Next villany/gáz, helyi vízmű, távhő), a szolgáltatók saját online felületén, e-mailben vagy ügyfélszolgálatán is teljesen ingyenes a felhasználóváltás.",
+        },
+        {
           q: "Ez a weboldal hivatalos állami oldal?",
           a: "Nem. Ez egy független, magánszemély által készített tájékoztató oldal, amelynek egyetlen célja, hogy segítsen megtalálni a valódi, ingyenes állami felületeket.",
         },
@@ -173,7 +175,7 @@ export const content = {
       sourceLabel: "Háttércikk (Telex):",
       sourceText: "Felmérés a fizetős közműátíró oldalakról",
       updatedLabel: "Utoljára frissítve:",
-      updatedDate: "2026. december 18.",
+      updatedDate: "2026. december 29.",
     },
   },
 
@@ -188,11 +190,9 @@ export const content = {
     langSwitcherLabel: "Choose language",
 
     seo: {
-      title: "Transfer Utilities in Hungary for Free – Official e-bejelento.gov.hu",
+      title: "Free Utility Transfer in Hungary – e-bejelento.gov.hu",
       description:
-        "Transferring electricity, gas, water, and district heating in Hungary is completely free via the official e-bejelento.gov.hu portal or a Kormányablak. Avoid paid middleman sites.",
-      keywords:
-        "transfer utilities Hungary free, közműátírás free, e-bejelento.gov.hu, change electricity gas water name Hungary, Kormányablak utility transfer",
+        "Transfer electricity, gas, water, and heating in Hungary for 0 HUF on the official e-bejelento.gov.hu portal or at a Kormányablak. Avoid paid sites.",
     },
 
     hero: {
@@ -324,6 +324,10 @@ export const content = {
           a: "Keep your invoice and confirmation emails, reach out to the company regarding their cancellation/refund terms, and if you believe the site misled you into thinking it was official, file a report with the National Authority for Trade and Consumer Protection (nkfh.gov.hu).",
         },
         {
+          q: "Can I also transfer directly with my utility provider (e.g., MVM)?",
+          a: "Yes. If a provider isn't available on e-bejelento.gov.hu or you prefer dealing directly with MVM Next (electricity/gas) or your local water/heating company, transferring via the provider's own portal, email, or office is also completely free.",
+        },
+        {
           q: "Is this website an official government website?",
           a: "No. This is an independent informational page created solely to help people find the real, free official portals.",
         },
@@ -345,7 +349,7 @@ export const content = {
       sourceLabel: "Source article (Telex, Hungarian):",
       sourceText: "Report on paid utility transfer websites",
       updatedLabel: "Last updated:",
-      updatedDate: "December 18, 2026",
+      updatedDate: "December 29, 2026",
     },
   },
 
@@ -360,11 +364,9 @@ export const content = {
     langSwitcherLabel: "Sprache wählen",
 
     seo: {
-      title: "Versorger in Ungarn kostenlos ummelden – Offizielles e-bejelento.gov.hu",
+      title: "Versorger in Ungarn kostenlos ummelden – e-bejelento.gov.hu",
       description:
-        "Strom, Gas, Wasser und Fernwärme in Ungarn (közműátírás) lassen sich kostenlos über das offizielle Portal e-bejelento.gov.hu oder im Kormányablak ummelden. Vermeiden Sie kostenpflichtige Vermittler.",
-      keywords:
-        "Ungarn Strom Gas Wasser ummelden kostenlos, közműátírás kostenlos, e-bejelento.gov.hu, Nebenkosten ummelden Ungarn, Kormányablak",
+        "Strom, Gas, Wasser & Fernwärme in Ungarn für 0 HUF kostenlos ummelden auf e-bejelento.gov.hu oder im Kormányablak. Keine Gebühren zahlen.",
     },
 
     hero: {
@@ -496,6 +498,10 @@ export const content = {
           a: "Bewahren Sie Rechnung und Bestätigungen auf, kontaktieren Sie die Firma wegen Widerruf/Erstattung und melden Sie eine mögliche Täuschung der ungarischen Verbraucherschutzbehörde (nkfh.gov.hu).",
         },
         {
+          q: "Kann ich auch direkt beim Anbieter (z. B. MVM) kostenlos ummelden?",
+          a: "Ja. Falls ein Versorger nicht über e-bejelento.gov.hu verfügbar ist oder Sie lieber direkt bei MVM Next (Strom/Gas) oder dem lokalen Wasserwerk ummelden möchten, ist auch der direkte Weg beim Anbieter völlig kostenlos.",
+        },
+        {
           q: "Ist dies eine offizielle Regierungswebsite?",
           a: "Nein. Dies ist eine unabhängige Informationsseite, die ausschließlich dabei hilft, die echten, kostenlosen Behördenportale zu finden.",
         },
@@ -517,7 +523,7 @@ export const content = {
       sourceLabel: "Quellenartikel (Telex, Ungarisch):",
       sourceText: "Bericht über kostenpflichtige Ummeldeseiten",
       updatedLabel: "Zuletzt aktualisiert:",
-      updatedDate: "18. Dezember 2026",
+      updatedDate: "29. Dezember 2026",
     },
   },
 
@@ -532,11 +538,9 @@ export const content = {
     langSwitcherLabel: "Обрати мову",
 
     seo: {
-      title: "Переоформлення комунальних в Угорщині безкоштовно – e-bejelento.gov.hu",
+      title: "Комунальні в Угорщині безкоштовно – e-bejelento.gov.hu",
       description:
-        "Переоформлення світла, газу, води та опалення в Угорщині (közműátírás) є повністю безкоштовним на офіційному порталі e-bejelento.gov.hu або у Kormányablak. Уникайте платних посередників.",
-      keywords:
-        "переоформлення комунальних Угорщина безкоштовно, közműátírás, e-bejelento.gov.hu, світло газ вода Угорщина",
+        "Переоформлення світла, газу, води й опалення в Угорщині за 0 Ft на e-bejelento.gov.hu або у Kormányablak. Уникайте платних посередників.",
     },
 
     hero: {
@@ -668,6 +672,10 @@ export const content = {
           a: "Збережіть рахунок і підтвердження, зв'яжіться з компанією щодо повернення коштів, а якщо вважаєте, що вас ввели в оману, подайте скаргу до NKFH (nkfh.gov.hu).",
         },
         {
+          q: "Чи можна безкоштовно переоформити напряму в постачальника (напр. MVM)?",
+          a: "Так. Якщо постачальника немає на e-bejelento.gov.hu або вам зручніше звернутися напряму до MVM Next (світло/газ) чи місцевого водоканалу, переоформлення через їхній сайт, e-mail або офіс також безкоштовне.",
+        },
+        {
           q: "Чи є цей сайт офіційним державним сайтом?",
           a: "Ні. Це незалежна інформаційна сторінка, створена лише для того, щоб допомогти знайти справжні безкоштовні державні портали.",
         },
@@ -689,7 +697,7 @@ export const content = {
       sourceLabel: "Джерело (Telex, угорською):",
       sourceText: "Стаття про платні сайти переоформлення комунальних",
       updatedLabel: "Останнє оновлення:",
-      updatedDate: "18 грудня 2026 р.",
+      updatedDate: "29 грудня 2026 р.",
     },
   },
 
@@ -704,11 +712,9 @@ export const content = {
     langSwitcherLabel: "Alege limba",
 
     seo: {
-      title: "Schimbare titular utilități în Ungaria gratuit – e-bejelento.gov.hu",
+      title: "Utilități în Ungaria gratuit (0 Ft) – e-bejelento.gov.hu",
       description:
-        "Transferul contractelor de curent, gaz, apă și încălzire în Ungaria (közműátírás) este complet gratuit pe portalul oficial e-bejelento.gov.hu sau la Kormányablak. Evită intermediarii contra cost.",
-      keywords:
-        "utilitati Ungaria gratuit, schimbare titular utilitati Ungaria, közműátírás, e-bejelento.gov.hu",
+        "Schimbarea titularului pentru curent, gaz, apă și încălzire în Ungaria este 0 Ft pe e-bejelento.gov.hu sau la Kormányablak. Evită intermediarii.",
     },
 
     hero: {
@@ -840,6 +846,10 @@ export const content = {
           a: "Păstrează factura și confirmările, contactează compania pentru condițiile de anulare/rambursare și, dacă consideri că ai fost indus în eroare, depune o sesizare la NKFH (nkfh.gov.hu).",
         },
         {
+          q: "Pot face transferul gratuit și direct la furnizor (de ex. MVM)?",
+          a: "Da. Dacă un furnizor nu apare pe e-bejelento.gov.hu sau preferi să tratezi direct cu MVM Next (curent/gaz) ori operatorul local de apă, transferul pe site-ul, prin e-mailul sau la biroul furnizorului este tot gratuit.",
+        },
+        {
           q: "Este acesta un site oficial al guvernului?",
           a: "Nu. Este o pagină informativă independentă, creată exclusiv pentru a te ajuta să găsești portalurile oficiale gratuite.",
         },
@@ -861,7 +871,7 @@ export const content = {
       sourceLabel: "Articol sursă (Telex, maghiară):",
       sourceText: "Reportaj despre site-urile contra cost de transfer al utilităților",
       updatedLabel: "Ultima actualizare:",
-      updatedDate: "18 decembrie 2026",
+      updatedDate: "29 decembrie 2026",
     },
   },
 
@@ -876,11 +886,9 @@ export const content = {
     langSwitcherLabel: "Vybrať jazyk",
 
     seo: {
-      title: "Prepis energií v Maďarsku zadarmo – Oficiálny e-bejelento.gov.hu",
+      title: "Prepis energií v Maďarsku zadarmo – e-bejelento.gov.hu",
       description:
-        "Prepis elektriny, plynu, vody a diaľkového tepla v Maďarsku (közműátírás) je úplne bezplatný na oficiálnom portáli e-bejelento.gov.hu alebo na úrade Kormányablak. Vyhnite sa plateným sprostredkovateľom.",
-      keywords:
-        "prepis energií Maďarsko zadarmo, közműátírás, e-bejelento.gov.hu, elektrina plyn voda Maďarsko, Kormányablak",
+        "Prepis elektriny, plynu, vody a tepla v Maďarsku za 0 Ft na oficiálnom portáli e-bejelento.gov.hu alebo na Kormányablak. Neplaťte sprostredkovateľom.",
     },
 
     hero: {
@@ -1012,6 +1020,10 @@ export const content = {
           a: "Odložte si faktúru a potvrdenia, kontaktujte firmu ohľadom zrušenia/vrátenia peňazí a ak si myslíte, že vás uviedli do omylu, podajte podnet na NKFH (nkfh.gov.hu).",
         },
         {
+          q: "Môžem prepis vybaviť zadarmo aj priamo u dodávateľa (napr. MVM)?",
+          a: "Áno. Ak dodávateľ nie je na e-bejelento.gov.hu alebo preferujete priame vybavenie u MVM Next (elektrina/plyn) či miestnej vodárne, prepis priamo u dodávateľa je tiež úplne bezplatný.",
+        },
+        {
           q: "Je táto webstránka oficiálnou vládnou stránkou?",
           a: "Nie. Ide o nezávislú informačnú stránku vytvorenú výlučne s cieľom pomôcť ľuďom nájsť skutočné bezplatné oficiálne portály.",
         },
@@ -1033,7 +1045,7 @@ export const content = {
       sourceLabel: "Zdrojový článok (Telex, maďarsky):",
       sourceText: "Článok o platených stránkach na prepis energií",
       updatedLabel: "Naposledy aktualizované:",
-      updatedDate: "18. decembra 2026",
+      updatedDate: "29. decembra 2026",
     },
   },
 
@@ -1048,11 +1060,9 @@ export const content = {
     langSwitcherLabel: "Kies taal",
 
     seo: {
-      title: "Nutsvoorzieningen in Hongarije gratis overschrijven – e-bejelento.gov.hu",
+      title: "Nutsvoorzieningen Hongarije gratis – e-bejelento.gov.hu",
       description:
-        "Elektriciteit, gas, water en stadsverwarming overschrijven in Hongarije (közműátírás) is volledig gratis via het officiële portaal e-bejelento.gov.hu of bij een Kormányablak. Vermijd betaalde tussenpersonen.",
-      keywords:
-        "nutsvoorzieningen Hongarije overschrijven gratis, közműátírás, e-bejelento.gov.hu, gas water licht Hongarije, Kormányablak",
+        "Elektriciteit, gas, water en warmte in Hongarije voor 0 HUF gratis overschrijven op e-bejelento.gov.hu of bij een Kormányablak. Betaal geen tussenpersoon.",
     },
 
     hero: {
@@ -1184,6 +1194,10 @@ export const content = {
           a: "Bewaar uw factuur en bevestigingen, neem contact op met het bedrijf over annulering of terugbetaling en dien bij vermoedelijke misleiding een klacht in bij NKFH (nkfh.gov.hu).",
         },
         {
+          q: "Kan ik ook rechtstreeks bij de leverancier (bijv. MVM) gratis overschrijven?",
+          a: "Ja. Als een leverancier niet op e-bejelento.gov.hu staat of u liever rechtstreeks contact opneemt met MVM Next (stroom/gas) of het lokale waterbedrijf, is overschrijven daar ook helemaal gratis.",
+        },
+        {
           q: "Is dit een officiële overheidswebsite?",
           a: "Nee. Dit is een onafhankelijke informatiepagina, uitsluitend bedoeld om mensen naar de echte, gratis overheidsportalen te helpen.",
         },
@@ -1205,7 +1219,7 @@ export const content = {
       sourceLabel: "Bronartikel (Telex, Hongaars):",
       sourceText: "Artikel over betaalde overschrijfsites",
       updatedLabel: "Laatst bijgewerkt:",
-      updatedDate: "18 december 2026",
+      updatedDate: "29 december 2026",
     },
   },
 
@@ -1220,11 +1234,9 @@ export const content = {
     langSwitcherLabel: "Izaberite jezik",
 
     seo: {
-      title: "Prenos komunalija u Mađarskoj besplatno – Zvanični e-bejelento.gov.hu",
+      title: "Prenos komunalija u Mađarskoj besplatno – e-bejelento.gov.hu",
       description:
-        "Prenos struje, gasa, vode i daljinskog grejanja u Mađarskoj (közműátírás) potpuno je besplatan na zvaničnom portalu e-bejelento.gov.hu ili u Kormányablak-u. Izbegnite plaćene posrednike.",
-      keywords:
-        "prenos komunalija Mađarska besplatno, közműátírás, e-bejelento.gov.hu, struja gas voda Mađarska, Kormányablak",
+        "Prenos struje, gasa, vode i grejanja u Mađarskoj za 0 Ft na zvaničnom portalu e-bejelento.gov.hu ili u Kormányablak-u. Izbegnite plaćene posrednike.",
     },
 
     hero: {
@@ -1356,6 +1368,10 @@ export const content = {
           a: "Sačuvajte račun i potvrde, kontaktirajte firmu radi otkazivanja ili povraćaja novca, a ako mislite da ste obmanuti, podnesite prijavu NKFH-u (nkfh.gov.hu).",
         },
         {
+          q: "Mogu li besplatno preneti ugovore i direktno kod snabdevača (npr. MVM)?",
+          a: "Da. Ako snabdevač nije na e-bejelento.gov.hu ili želite direktno preko MVM Next-a (struja/gas) ili lokalnog vodovoda, prenos direktno kod snabdevača je takođe potpuno besplatan.",
+        },
+        {
           q: "Da li je ovaj sajt zvanični državni sajt?",
           a: "Ne. Ovo je nezavisna informativna stranica napravljena isključivo da pomogne ljudima da pronađu prave, besplatne zvanične portale.",
         },
@@ -1377,7 +1393,7 @@ export const content = {
       sourceLabel: "Izvorni članak (Telex, mađarski):",
       sourceText: "Izveštaj o plaćenim sajtovima za prenos komunalija",
       updatedLabel: "Poslednje ažuriranje:",
-      updatedDate: "18. decembar 2026.",
+      updatedDate: "29. decembar 2026.",
     },
   },
 
@@ -1392,11 +1408,9 @@ export const content = {
     langSwitcherLabel: "Odaberite jezik",
 
     seo: {
-      title: "Prijenos režija u Mađarskoj besplatno – Službeni e-bejelento.gov.hu",
+      title: "Prijenos režija u Mađarskoj besplatno – e-bejelento.gov.hu",
       description:
-        "Prijenos struje, plina, vode i toplinarstva u Mađarskoj (közműátírás) potpuno je besplatan na službenom portalu e-bejelento.gov.hu ili u uredu Kormányablak. Izbjegnite plaćene posrednike.",
-      keywords:
-        "prijenos režija Mađarska besplatno, közműátírás, e-bejelento.gov.hu, struja plin voda Mađarska, Kormányablak",
+        "Prijenos struje, plina, vode i grijanja u Mađarskoj za 0 Ft na službenom portalu e-bejelento.gov.hu ili u Kormányablaku. Izbjegnite plaćene posrednike.",
     },
 
     hero: {
@@ -1528,6 +1542,10 @@ export const content = {
           a: "Sačuvajte račun i potvrde, kontaktirajte tvrtku radi otkazivanja ili povrata novca, a ako mislite da ste obmanuti, podnesite prijavu NKFH-u (nkfh.gov.hu).",
         },
         {
+          q: "Mogu li besplatno prenijeti ugovore i izravno kod opskrbljivača (npr. MVM)?",
+          a: "Da. Ako opskrbljivač nije dostupan na e-bejelento.gov.hu ili želite izravno putem MVM Nexta (struja/plin) ili lokalnog vodovoda, prijenos izravno kod opskrbljivača također je besplatan.",
+        },
+        {
           q: "Je li ovo službena državna stranica?",
           a: "Ne. Ovo je neovisna informativna stranica stvorena isključivo kako bi pomogla ljudima pronaći prave, besplatne službene portale.",
         },
@@ -1549,7 +1567,7 @@ export const content = {
       sourceLabel: "Izvorni članak (Telex, mađarski):",
       sourceText: "Izvješće o plaćenim stranicama za prijenos režija",
       updatedLabel: "Posljednje ažuriranje:",
-      updatedDate: "18. prosinca 2026.",
+      updatedDate: "29. prosinca 2026.",
     },
   },
 
@@ -1564,11 +1582,9 @@ export const content = {
     langSwitcherLabel: "Wybierz język",
 
     seo: {
-      title: "Przepisanie mediów na Węgrzech za darmo – Oficjalny e-bejelento.gov.hu",
+      title: "Przepisanie mediów na Węgrzech za darmo – e-bejelento.gov.hu",
       description:
-        "Przepisanie prądu, gazu, wody i ogrzewania na Węgrzech (közműátírás) jest całkowicie bezpłatne w oficjalnym portalu e-bejelento.gov.hu lub w urzędzie Kormányablak. Unikaj płatnych pośredników.",
-      keywords:
-        "przepisanie mediów Węgry za darmo, közműátírás, e-bejelento.gov.hu, prąd gaz woda Węgry, Kormányablak",
+        "Przepisanie prądu, gazu, wody i ogrzewania na Węgrzech za 0 HUF na e-bejelento.gov.hu lub w Kormányablak. Unikaj płatnych pośredników.",
     },
 
     hero: {
@@ -1700,6 +1716,10 @@ export const content = {
           a: "Zachowaj fakturę i potwierdzenia, skontaktuj się z firmą w sprawie anulowania/zwrotu, a jeśli uważasz, że wprowadzono Cię w błąd, złóż zgłoszenie do NKFH (nkfh.gov.hu).",
         },
         {
+          q: "Czy mogę przepisać media za darmo bezpośrednio u dostawcy (np. MVM)?",
+          a: "Tak. Jeśli dostawcy nie ma na e-bejelento.gov.hu lub wolisz załatwić to bezpośrednio w MVM Next (prąd/gaz) albo lokalnych wodociągach, przepisanie bezpośrednio u dostawcy też jest całkowicie darmowe.",
+        },
+        {
           q: "Czy to jest oficjalna strona rządowa?",
           a: "Nie. To niezależna strona informacyjna stworzona wyłącznie po to, aby pomóc znaleźć prawdziwe, bezpłatne portale rządowe.",
         },
@@ -1721,7 +1741,7 @@ export const content = {
       sourceLabel: "Artykuł źródłowy (Telex, węgierski):",
       sourceText: "Raport o płatnych stronach do przepisywania mediów",
       updatedLabel: "Ostatnia aktualizacja:",
-      updatedDate: "18 grudnia 2026",
+      updatedDate: "29 grudnia 2026",
     },
   },
 
@@ -1736,11 +1756,9 @@ export const content = {
     langSwitcherLabel: "Choisir la langue",
 
     seo: {
-      title: "Transférer ses contrats d'énergie en Hongrie gratuitement – e-bejelento.gov.hu",
+      title: "Contrats d'énergie gratuits en Hongrie – e-bejelento.gov.hu",
       description:
-        "Le transfert des contrats d'électricité, gaz, eau et chauffage urbain en Hongrie (közműátírás) est entièrement gratuit sur le portail officiel e-bejelento.gov.hu ou au Kormányablak. Évitez les intermédiaires payants.",
-      keywords:
-        "transférer électricité gaz eau Hongrie gratuit, közműátírás, e-bejelento.gov.hu, Kormányablak",
+        "Transférez électricité, gaz, eau et chauffage en Hongrie pour 0 HUF sur e-bejelento.gov.hu ou au Kormányablak. Évitez les intermédiaires payants.",
     },
 
     hero: {
@@ -1872,6 +1890,10 @@ export const content = {
           a: "Conservez la facture et les confirmations, contactez l'entreprise au sujet de l'annulation ou du remboursement, et en cas de tromperie présumée, signalez-le à la NKFH (nkfh.gov.hu).",
         },
         {
+          q: "Puis-je aussi faire le transfert gratuitement directement chez le fournisseur (ex. MVM) ?",
+          a: "Oui. Si un fournisseur n'est pas sur e-bejelento.gov.hu ou si vous préférez contacter directement MVM Next (électricité/gaz) ou la compagnie d'eau locale, la démarche directe est également gratuite.",
+        },
+        {
           q: "Ce site est-il un site officiel du gouvernement ?",
           a: "Non. C'est une page d'information indépendante créée uniquement pour aider à trouver les vrais portails officiels gratuits.",
         },
@@ -1893,7 +1915,7 @@ export const content = {
       sourceLabel: "Article source (Telex, hongrois) :",
       sourceText: "Enquête sur les sites payants de transfert de contrats",
       updatedLabel: "Dernière mise à jour :",
-      updatedDate: "18 décembre 2026",
+      updatedDate: "29 décembre 2026",
     },
   },
 
@@ -1908,11 +1930,9 @@ export const content = {
     langSwitcherLabel: "Elegir idioma",
 
     seo: {
-      title: "Cambiar titular de suministros en Hungría gratis – e-bejelento.gov.hu",
+      title: "Suministros en Hungría gratis (0 HUF) – e-bejelento.gov.hu",
       description:
-        "Cambiar el titular de luz, gas, agua y calefacción en Hungría (közműátírás) es completamente gratis en el portal oficial e-bejelento.gov.hu o en un Kormányablak. Evita intermediarios de pago.",
-      keywords:
-        "cambiar titular luz gas agua Hungría gratis, közműátírás, e-bejelento.gov.hu, Kormányablak",
+        "Cambia el titular de luz, gas, agua y calefacción en Hungría por 0 HUF en e-bejelento.gov.hu o en un Kormányablak. Evita intermediarios de pago.",
     },
 
     hero: {
@@ -2044,6 +2064,10 @@ export const content = {
           a: "Guarda la factura y las confirmaciones, escribe a la empresa sobre cancelación o reembolso y, si crees que te engañaron, presenta una reclamación ante NKFH (nkfh.gov.hu).",
         },
         {
+          q: "¿También es gratis hacerlo directamente con el proveedor (p. ej. MVM)?",
+          a: "Sí. Si un proveedor no figura en e-bejelento.gov.hu o prefieres gestionarlo directamente con MVM Next (luz/gas) o la empresa local de agua, el cambio directo con el proveedor también es gratis.",
+        },
+        {
           q: "¿Es esta una página oficial del gobierno?",
           a: "No. Es una página informativa independiente creada únicamente para ayudar a encontrar los verdaderos portales oficiales gratuitos.",
         },
@@ -2065,7 +2089,7 @@ export const content = {
       sourceLabel: "Artículo fuente (Telex, húngaro):",
       sourceText: "Informe sobre webs de pago de cambio de suministros",
       updatedLabel: "Última actualización:",
-      updatedDate: "18 de diciembre de 2026",
+      updatedDate: "29 de diciembre de 2026",
     },
   },
 
@@ -2080,11 +2104,9 @@ export const content = {
     langSwitcherLabel: "选择语言",
 
     seo: {
-      title: "匈牙利水电气免费过户指南 – 官方 e-bejelento.gov.hu",
+      title: "匈牙利水电气免费过户（0 福林）– e-bejelento.gov.hu",
       description:
-        "在匈牙利办理电、燃气、水和集中供暖过户（közműátírás）可通过官方平台 e-bejelento.gov.hu 或 Kormányablak 政府窗口完全免费办理，避免使用收费中介网站。",
-      keywords:
-        "匈牙利水电过户免费, közműátírás, e-bejelento.gov.hu, 匈牙利燃气水电更名, Kormányablak",
+        "在匈牙利通过官方平台 e-bejelento.gov.hu 或 Kormányablak 窗口免费办理电、燃气、水和供暖过户（0 福林），远离收费中介网站。",
     },
 
     hero: {
@@ -2216,6 +2238,10 @@ export const content = {
           a: "请保留发票和确认邮件，联系该公司了解取消或退款条款；如认为对方通过仿冒官网误导了您，可向国家贸易与消费者保护局（nkfh.gov.hu）举报。",
         },
         {
+          q: "直接联系供应商（如 MVM）办理过户也免费吗？",
+          a: "是的。如果某供应商未接入 e-bejelento.gov.hu，或您更希望直接联系 MVM Next（电/燃气）及当地水务/供暖公司，通过其官网、邮件或营业厅直接办理过户同样完全免费。",
+        },
+        {
           q: "本网站是政府官方网站吗？",
           a: "不是。这是一个独立的信息指南网站，唯一目的是帮助大家找到真正免费的官方办理平台。",
         },
@@ -2237,7 +2263,7 @@ export const content = {
       sourceLabel: "参考报道（Telex，匈牙利语）：",
       sourceText: "关于收费水电气过户网站的报道",
       updatedLabel: "最后更新：",
-      updatedDate: "2026年12月18日",
+      updatedDate: "2026年12月29日",
     },
   },
 };
