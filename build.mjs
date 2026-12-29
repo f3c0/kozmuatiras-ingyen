@@ -3,12 +3,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "./config.mjs";
 import { content } from "./content.mjs";
+import { huGuides } from "./guides.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, "dist");
 const ASSETS_DIR = path.join(__dirname, "assets");
 const SITE_URL = config.siteUrl.replace(/\/+$/, "");
-const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+const OG_IMAGE_HU = `${SITE_URL}/og-image.png`;
+const OG_IMAGE_EN = `${SITE_URL}/og-image-en.png`;
 const LANG_CODES = Object.keys(content);
 
 function escapeHtml(str) {
@@ -29,6 +31,10 @@ function pageCanonical(lang) {
   return rel ? `${SITE_URL}/${rel}` : `${SITE_URL}/`;
 }
 
+function guideCanonical(slug) {
+  return `${SITE_URL}/${slug}/`;
+}
+
 function hrefBetween(fromLang, toLang) {
   if (fromLang === config.defaultLang) {
     return toLang === config.defaultLang ? "./" : `./${toLang}/`;
@@ -36,8 +42,12 @@ function hrefBetween(fromLang, toLang) {
   return toLang === config.defaultLang ? "../" : `../${toLang}/`;
 }
 
-function assetHref(fromLang, filename) {
-  return fromLang === config.defaultLang ? `./${filename}` : `../${filename}`;
+function assetHref(fromRoot, filename) {
+  return fromRoot ? `./${filename}` : `../${filename}`;
+}
+
+function ogImageFor(lang) {
+  return lang === "hu" ? OG_IMAGE_HU : OG_IMAGE_EN;
 }
 
 const ICONS = {
@@ -49,10 +59,47 @@ const ICONS = {
   heart: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
 };
 
+function renderHeadIcons(fromRoot) {
+  return `  <link rel="icon" href="${escapeHtml(assetHref(fromRoot, "favicon.ico"))}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="${escapeHtml(assetHref(fromRoot, "favicon-48x48.png"))}">
+  <link rel="icon" type="image/png" sizes="192x192" href="${escapeHtml(assetHref(fromRoot, "favicon-192x192.png"))}">
+  <link rel="icon" type="image/svg+xml" href="${escapeHtml(assetHref(fromRoot, "favicon.svg"))}">
+  <link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(assetHref(fromRoot, "apple-touch-icon.png"))}">
+  <link rel="manifest" href="${escapeHtml(assetHref(fromRoot, "site.webmanifest"))}">`;
+}
+
+function renderSupportSection(t) {
+  return `    <section class="section" id="support">
+      <div class="container">
+        <div class="support-card">
+          <div class="support-copy">
+            <span class="badge badge-neutral">${escapeHtml(t.support.badge)}</span>
+            <h2>${escapeHtml(t.support.heading)}</h2>
+            <p>${escapeHtml(t.support.body)}</p>
+          </div>
+          <div class="support-action">
+            <span class="support-label">${ICONS.heart} ${escapeHtml(t.support.cta)}</span>
+            <div class="support-buttons">
+              ${config.supportLinks
+                .map(
+                  (item) =>
+                    `<a class="btn btn-primary btn-support" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t.support.cta)} (${escapeHtml(item.label)})">${escapeHtml(item.label)} ${ICONS.external}</a>`
+                )
+                .join("\n              ")}
+            </div>
+            <p class="support-card-hint">${escapeHtml(t.support.cardHint)}</p>
+            <p class="support-micro">${escapeHtml(t.support.micro)}</p>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
 function buildJsonLd(t) {
   const canonical = pageCanonical(t.code);
   const rootBrand = content[config.defaultLang].brandName;
   const hostname = new URL(SITE_URL).hostname;
+  const ogImg = ogImageFor(t.code);
 
   const breadcrumbs =
     t.code === config.defaultLang
@@ -90,8 +137,8 @@ function buildJsonLd(t) {
     },
     {
       "@type": "ImageObject",
-      "@id": `${SITE_URL}/#og-image`,
-      url: OG_IMAGE_URL,
+      "@id": `${canonical}#og-image`,
+      url: ogImg,
       width: 1200,
       height: 630,
     },
@@ -104,7 +151,7 @@ function buildJsonLd(t) {
       inLanguage: t.code,
       datePublished: config.datePublished,
       dateModified: config.lastUpdated,
-      primaryImageOfPage: { "@id": `${SITE_URL}/#og-image` },
+      primaryImageOfPage: { "@id": `${canonical}#og-image` },
       isPartOf: { "@id": `${SITE_URL}/#website` },
     },
     {
@@ -148,8 +195,99 @@ function buildJsonLd(t) {
   );
 }
 
+function buildGuideJsonLd(g) {
+  const canonical = guideCanonical(g.slug);
+  const rootBrand = content[config.defaultLang].brandName;
+  const hostname = new URL(SITE_URL).hostname;
+
+  const graph = [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: rootBrand,
+      alternateName: [hostname],
+      inLanguage: LANG_CODES,
+    },
+    {
+      "@type": "ImageObject",
+      "@id": `${canonical}#og-image`,
+      url: OG_IMAGE_HU,
+      width: 1200,
+      height: 630,
+    },
+    {
+      "@type": "Article",
+      "@id": `${canonical}#article`,
+      mainEntityOfPage: canonical,
+      headline: g.h1,
+      description: g.seo.description,
+      inLanguage: "hu",
+      datePublished: config.lastUpdated,
+      dateModified: config.lastUpdated,
+      image: { "@id": `${canonical}#og-image` },
+      author: { "@type": "Organization", name: rootBrand, url: `${SITE_URL}/` },
+      publisher: { "@type": "Organization", name: rootBrand, url: `${SITE_URL}/` },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+    },
+    {
+      "@type": "HowTo",
+      name: g.stepsHeading,
+      inLanguage: "hu",
+      estimatedCost: {
+        "@type": "MonetaryAmount",
+        currency: "HUF",
+        value: "0",
+      },
+      step: g.steps.map((item, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        url: `${canonical}#steps`,
+        name: item.title,
+        text: item.body,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: "hu",
+      mainEntity: g.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: rootBrand,
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: g.navTitle,
+          item: canonical,
+        },
+      ],
+    },
+  ];
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll(
+    "<",
+    "\\u003c"
+  );
+}
+
 function renderPage(t) {
+  const isRoot = t.code === config.defaultLang;
   const canonical = pageCanonical(t.code);
+  const ogImg = ogImageFor(t.code);
+
   const hreflangTags = [
     ...LANG_CODES.map(
       (code) =>
@@ -241,6 +379,28 @@ function renderPage(t) {
     )
     .join("\n");
 
+  const huGuidesSection = isRoot
+    ? `
+    <section class="section" id="guides">
+      <div class="container">
+        <h2>Részletes ingyenes útmutatók közművenként</h2>
+        <p class="section-intro">Konkrét lépések, szükséges iratok és hivatalos szolgáltatói tippek minden közműhöz (mindegyik 0 Ft):</p>
+        <div class="guides-grid">
+          ${huGuides
+            .map(
+              (g) => `<a class="guide-tile" href="./${escapeHtml(g.slug)}/">
+            <strong>${escapeHtml(g.navTitle)} →</strong>
+            <span>${escapeHtml(g.shortDesc)}</span>
+          </a>`
+            )
+            .join("\n          ")}
+        </div>
+      </div>
+    </section>`
+    : "";
+
+  const extraJumpLink = isRoot ? `\n            <a href="#guides">Útmutatók közművenként</a>` : "";
+
   return `<!doctype html>
 <html lang="${escapeHtml(t.code)}">
 <head>
@@ -252,12 +412,7 @@ function renderPage(t) {
   <meta name="theme-color" content="#0f6b4f">${verificationTag}
   <link rel="canonical" href="${escapeHtml(canonical)}">
 ${hreflangTags}
-  <link rel="icon" href="${escapeHtml(assetHref(t.code, "favicon.ico"))}" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="48x48" href="${escapeHtml(assetHref(t.code, "favicon-48x48.png"))}">
-  <link rel="icon" type="image/png" sizes="192x192" href="${escapeHtml(assetHref(t.code, "favicon-192x192.png"))}">
-  <link rel="icon" type="image/svg+xml" href="${escapeHtml(assetHref(t.code, "favicon.svg"))}">
-  <link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(assetHref(t.code, "apple-touch-icon.png"))}">
-  <link rel="manifest" href="${escapeHtml(assetHref(t.code, "site.webmanifest"))}">
+${renderHeadIcons(isRoot)}
   <meta property="og:type" content="website">
   <meta property="og:url" content="${escapeHtml(canonical)}">
   <meta property="og:title" content="${escapeHtml(t.seo.title)}">
@@ -265,7 +420,7 @@ ${hreflangTags}
   <meta property="og:site_name" content="${escapeHtml(t.brandName)}">
   <meta property="og:locale" content="${escapeHtml(t.locale)}">
 ${ogAlternateLocales}
-  <meta property="og:image" content="${escapeHtml(OG_IMAGE_URL)}">
+  <meta property="og:image" content="${escapeHtml(ogImg)}">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -273,8 +428,8 @@ ${ogAlternateLocales}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(t.seo.title)}">
   <meta name="twitter:description" content="${escapeHtml(t.seo.description)}">
-  <meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}">
-  <link rel="stylesheet" href="${escapeHtml(assetHref(t.code, "styles.css"))}">
+  <meta name="twitter:image" content="${escapeHtml(ogImg)}">
+  <link rel="stylesheet" href="${escapeHtml(assetHref(isRoot, "styles.css"))}">
   <script type="application/ld+json">${buildJsonLd(t)}</script>
 </head>
 <body>
@@ -314,7 +469,7 @@ ${ogAlternateLocales}
             ${escapeHtml(t.hero.urlHintSuffix)}
           </p>
           <nav class="jump-nav" aria-label="Sections">
-            <a href="#official-links">${escapeHtml(t.officialLinks.heading)}</a>
+            <a href="#official-links">${escapeHtml(t.officialLinks.heading)}</a>${extraJumpLink}
             <a href="#steps">${escapeHtml(t.steps.heading)}</a>
             <a href="#checklist">${escapeHtml(t.tips.heading)}</a>
             <a href="#faq">${escapeHtml(t.faq.heading)}</a>
@@ -368,6 +523,7 @@ ${ogAlternateLocales}
         </div>
       </div>
     </section>
+${huGuidesSection}
 
     <section class="section" id="steps">
       <div class="container">
@@ -403,30 +559,195 @@ ${ogAlternateLocales}
       </div>
     </section>
 
-    <section class="section" id="support">
+${renderSupportSection(t)}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>${escapeHtml(t.footer.disclaimer)}</p>
+      <nav class="footer-langs" aria-label="${escapeHtml(t.langSwitcherLabel)}">
+        ${footerLangs}
+      </nav>
+      <div class="footer-meta">
+        <span>${escapeHtml(t.footer.sourceLabel)} <a href="${escapeHtml(config.links.telexArticle)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.footer.sourceText)}</a></span>
+        <span>${escapeHtml(t.footer.updatedLabel)} <time datetime="${escapeHtml(config.lastUpdated)}">${escapeHtml(t.footer.updatedDate)}</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function renderHuGuide(g) {
+  const t = content.hu;
+  const canonical = guideCanonical(g.slug);
+  const langNav = LANG_CODES.map((code) => {
+    const item = content[code];
+    const href = code === config.defaultLang ? "../" : `../${code}/`;
+    return `<a class="lang-link" href="${escapeHtml(href)}" hreflang="${escapeHtml(code)}" lang="${escapeHtml(code)}" title="${escapeHtml(item.nativeName)}">${escapeHtml(item.label)}</a>`;
+  }).join("\n        ");
+
+  const footerLangs = LANG_CODES.map((code) => {
+    const item = content[code];
+    const href = code === config.defaultLang ? "../" : `../${code}/`;
+    return `<a href="${escapeHtml(href)}" hreflang="${escapeHtml(code)}" lang="${escapeHtml(code)}">${escapeHtml(item.nativeName)}</a>`;
+  }).join("\n        ");
+
+  const related = huGuides.filter((item) => item.slug !== g.slug);
+
+  return `<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(g.seo.title)}</title>
+  <meta name="description" content="${escapeHtml(g.seo.description)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0f6b4f">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+${renderHeadIcons(false)}
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+  <meta property="og:title" content="${escapeHtml(g.seo.title)}">
+  <meta property="og:description" content="${escapeHtml(g.seo.description)}">
+  <meta property="og:site_name" content="${escapeHtml(t.brandName)}">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:image" content="${escapeHtml(OG_IMAGE_HU)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(g.seo.title)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(g.seo.title)}">
+  <meta name="twitter:description" content="${escapeHtml(g.seo.description)}">
+  <meta name="twitter:image" content="${escapeHtml(OG_IMAGE_HU)}">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">${buildGuideJsonLd(g)}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">${escapeHtml(t.skipLink)}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <span class="brand-icon">${ICONS.shield}</span>
+        <span class="brand-text">
+          <span class="brand-name">${escapeHtml(t.brandName)}</span>
+          <span class="brand-note">${escapeHtml(t.brandNote)}</span>
+        </span>
+      </a>
+      <nav class="lang-nav" aria-label="${escapeHtml(t.langSwitcherLabel)}">
+        ${langNav}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
       <div class="container">
-        <div class="support-card">
-          <div class="support-copy">
-            <span class="badge badge-neutral">${escapeHtml(t.support.badge)}</span>
-            <h2>${escapeHtml(t.support.heading)}</h2>
-            <p>${escapeHtml(t.support.body)}</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">${escapeHtml(t.brandName)}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">${escapeHtml(g.navTitle)}</span>
+        </nav>
+        <div class="hero-card">
+          <span class="badge">${escapeHtml(g.badge)}</span>
+          <h1>${escapeHtml(g.h1)}</h1>
+          <p class="lead">${escapeHtml(g.lead)}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="${escapeHtml(config.links[g.primaryLinkKey])}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(g.primaryCta)} ${ICONS.external}
+            </a>
+            <a class="btn btn-secondary" href="${escapeHtml(config.links[g.secondaryLinkKey])}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(g.secondaryCta)} ${ICONS.external}
+            </a>
           </div>
-          <div class="support-action">
-            <span class="support-label">${ICONS.heart} ${escapeHtml(t.support.cta)}</span>
-            <div class="support-buttons">
-              ${config.supportLinks
-                .map(
-                  (item) =>
-                    `<a class="btn btn-primary btn-support" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(t.support.cta)} (${escapeHtml(item.label)})">${escapeHtml(item.label)} ${ICONS.external}</a>`
-                )
-                .join("\n              ")}
-            </div>
-            <p class="support-card-hint">${escapeHtml(t.support.cardHint)}</p>
-            <p class="support-micro">${escapeHtml(t.support.micro)}</p>
+          <nav class="jump-nav" aria-label="Sections">
+            <a href="#details">${escapeHtml(g.detailsHeading)}</a>
+            <a href="#steps">${escapeHtml(g.stepsHeading)}</a>
+            <a href="#faq">${escapeHtml(t.faq.heading)}</a>
+            <a href="#related">További útmutatók</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="details">
+      <div class="container">
+        <div class="tips-box">
+          <h2>${escapeHtml(g.detailsHeading)}</h2>
+          <div class="tips-grid">
+            ${g.details
+              .map(
+                (item) => `<div class="tip-item">
+              ${ICONS.check}
+              <div>
+                <strong>${escapeHtml(item.title)}</strong>
+                <span>${escapeHtml(item.body)}</span>
+              </div>
+            </div>`
+              )
+              .join("\n            ")}
           </div>
         </div>
       </div>
     </section>
+
+    <section class="section" id="steps">
+      <div class="container">
+        <h2>${escapeHtml(g.stepsHeading)}</h2>
+        <ol class="steps-list">
+          ${g.steps
+            .map(
+              (step, idx) => `<li class="step-item">
+            <span class="step-num" aria-hidden="true">${idx + 1}</span>
+            <h3>${escapeHtml(step.title)}</h3>
+            <p>${escapeHtml(step.body)}</p>
+          </li>`
+            )
+            .join("\n          ")}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>${escapeHtml(t.faq.heading)}</h2>
+        <div class="faq-list">
+          ${g.faqs
+            .map(
+              (item, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
+            <summary>${escapeHtml(item.q)}</summary>
+            <div class="faq-answer"><p>${escapeHtml(item.a)}</p></div>
+          </details>`
+            )
+            .join("\n          ")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="related">
+      <div class="container">
+        <h2>További ingyenes közműátírás útmutatók</h2>
+        <div class="guides-grid">
+          <a class="guide-tile" href="../">
+            <strong>← Főoldal: Összes közmű ingyen</strong>
+            <span>Teljes áttekintés az e-bejelentőről, a fizetős közvetítőkről és a hivatalos linkekről.</span>
+          </a>
+          ${related
+            .map(
+              (item) => `<a class="guide-tile" href="../${escapeHtml(item.slug)}/">
+            <strong>${escapeHtml(item.navTitle)} →</strong>
+            <span>${escapeHtml(item.shortDesc)}</span>
+          </a>`
+            )
+            .join("\n          ")}
+        </div>
+      </div>
+    </section>
+
+${renderSupportSection(t)}
   </main>
 
   <footer class="site-footer">
@@ -504,8 +825,36 @@ function buildManifest() {
   );
 }
 
+function buildLlmsTxt() {
+  const langLines = LANG_CODES.map(
+    (code) => `- [${content[code].nativeName}](${pageCanonical(code)}): ${content[code].seo.description}`
+  ).join("\n");
+  const guideLines = huGuides
+    .map((g) => `- [${g.navTitle}](${guideCanonical(g.slug)}): ${g.seo.description}`)
+    .join("\n");
+
+  return `# Közműátírás Ingyen (Free Utility Transfer in Hungary)
+
+> Independent, free multilingual guide explaining that transferring residential utilities in Hungary (electricity, gas, water, district heating, waste collection) costs 0 HUF through official portals, helping residents avoid paid third-party intermediary websites.
+
+## Official Free Hungarian Portals
+- Official online utility transfer (electricity, gas, water, district heating): ${config.links.eBejelento}
+- In-person government windows (Kormányablak): ${config.links.kormanyablak}
+- MVM Next (electricity & gas direct transfer): ${config.links.mvmNext}
+- Fővárosi Vízművek (Budapest water direct transfer): ${config.links.vizmuvek}
+- MOHU (waste collection): ${config.links.mohu}
+- Consumer protection authority (NKFH): ${config.links.nkfh}
+
+## Multilingual Homepages (13 Languages)
+${langLines}
+
+## Detailed Hungarian Utility Guides
+${guideLines}
+`;
+}
+
 function buildSitemap() {
-  const urls = LANG_CODES.map((code) => {
+  const langUrls = LANG_CODES.map((code) => {
     const loc = pageCanonical(code);
     const alternates = [
       ...LANG_CODES.map(
@@ -515,12 +864,17 @@ function buildSitemap() {
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(pageCanonical(config.defaultLang))}"/>`,
     ].join("\n");
     return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${escapeHtml(config.lastUpdated)}</lastmod>\n${alternates}\n  </url>`;
-  }).join("\n");
+  });
+
+  const guideUrls = huGuides.map(
+    (g) =>
+      `  <url>\n    <loc>${escapeHtml(guideCanonical(g.slug))}</loc>\n    <lastmod>${escapeHtml(config.lastUpdated)}</lastmod>\n  </url>`
+  );
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls}
+${[...langUrls, ...guideUrls].join("\n")}
 </urlset>
 `;
 }
@@ -542,6 +896,7 @@ function main() {
     fs.copyFileSync(path.join(ASSETS_DIR, file), path.join(DIST_DIR, file));
   }
   fs.writeFileSync(path.join(DIST_DIR, "site.webmanifest"), buildManifest() + "\n", "utf8");
+  fs.writeFileSync(path.join(DIST_DIR, "llms.txt"), buildLlmsTxt(), "utf8");
   fs.writeFileSync(path.join(DIST_DIR, "404.html"), build404(), "utf8");
   fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"), buildSitemap(), "utf8");
   fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), buildRobots(), "utf8");
@@ -554,7 +909,15 @@ function main() {
     fs.writeFileSync(path.join(outDir, "index.html"), renderPage(content[code]), "utf8");
   }
 
-  console.log(`Built ${LANG_CODES.length} localized pages into ${DIST_DIR}`);
+  for (const g of huGuides) {
+    const outDir = path.join(DIST_DIR, g.slug);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, "index.html"), renderHuGuide(g), "utf8");
+  }
+
+  console.log(
+    `Built ${LANG_CODES.length} localized homepages + ${huGuides.length} Hungarian guides into ${DIST_DIR}`
+  );
 }
 
 main();

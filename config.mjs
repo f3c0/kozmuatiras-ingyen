@@ -46,6 +46,9 @@ export const config = {
     kormanyablak: "https://kormanyablak.hu/",
     mohu: "https://mohu.hu/",
     nkfh: "https://nkfh.gov.hu/",
+    mvmNext: "https://www.mvmnext.hu/",
+    vizmuvek: "https://www.vizmuvek.hu/",
+    dijnet: "https://www.dijnet.hu/",
     telexArticle:
       "https://telex.hu/gazdasag/2026/12/18/kozmuvek-atirasa-fizetos-ingyenes-kormanyhivatal-vizsgalat",
   },
